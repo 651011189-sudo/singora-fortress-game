@@ -294,12 +294,6 @@ header,
 </header>
 
 <div id="map"></div>
-
-<div class="info">
-    <h2>สำรวจประวัติศาสตร์เมืองสงขนาเก่า</h2>
-    <p>เรียนรู้ตำแหน่งป้อมปราการและเรื่องราวในอดีต</p>
-</div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
@@ -766,7 +760,6 @@ function selectCharacter(gender) {
 
     document.querySelector('header').style.display = 'block';
     document.getElementById('map').style.display = 'block';
-    document.querySelector('.info').style.display = 'block';
     document.querySelector('.quest-panel').style.display = 'block';
 
     map.invalidateSize();
