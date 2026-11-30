@@ -148,6 +148,44 @@ header,
 </div>
 </div>
   
+<div id="nameMenu" style="
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #10251d, #294536);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+">
+
+    <h1 style="color:#e5b85c;">
+        ตั้งชื่อนักสำรวจ
+    </h1>
+
+    <p>กรุณากรอกชื่อก่อนออกเดินทาง</p>
+
+    <input
+        type="text"
+        id="playerName"
+        placeholder="กรอกชื่อของคุณ"
+        maxlength="20"
+        style="
+            padding:12px;
+            width:250px;
+            border-radius:10px;
+            font-size:18px;
+            text-align:center;
+        "
+    >
+
+    <br><br>
+
+    <button onclick="confirmPlayerName()">
+        ยืนยันชื่อ
+    </button>
+
+</div>
+
 <div id="characterMenu" style="
     display: none;
     min-height: 100vh;
@@ -424,8 +462,28 @@ createFortMarker(8, 7.2202, 100.5552);
    
 
    // ปุ่มเริ่มเกม
+var playerName = '';
+
 function startGame() {
+
     document.getElementById('startMenu').style.display = 'none';
+
+    document.getElementById('nameMenu').style.display = 'block';
+
+}
+
+function confirmPlayerName() {
+
+    var nameInput = document.getElementById('playerName').value.trim();
+
+    if (nameInput === '') {
+        alert('กรุณากรอกชื่อนักสำรวจก่อนครับ');
+        return;
+    }
+
+    playerName = nameInput;
+
+    document.getElementById('nameMenu').style.display = 'none';
 
     document.getElementById('characterMenu').style.display = 'block';
 }
