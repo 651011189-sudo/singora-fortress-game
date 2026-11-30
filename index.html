@@ -720,24 +720,50 @@ document.getElementById('readHistory')
     this.disabled = true;
 
 });
-      
 // ระบบเลือกตัวละคร
 function selectCharacter(gender) {
 
     document.getElementById('characterMenu').style.display = 'none';
 
-    // เปลี่ยนรูปลักษณ์ตัวละคร
-    
-var characterImage = gender === 'male'
-    ? 'explorer-male.png'
-    : 'explorer-female.png';
+    // เลือกรูปตัวละคร
+    var characterImage = gender === 'male'
+        ? 'explorer-male.png'
+        : 'explorer-female.png';
 
-player.setIcon(L.divIcon({
-    html: '<img src="' + characterImage + '" style="width:80px;height:100px;object-fit:contain;">',
-    className: 'player-icon',
-    iconSize: [90, 110],
-    iconAnchor: [45, 100]
-}));
+    // สร้างตัวละครพร้อมป้ายชื่อ
+    var playerIcon = document.createElement('div');
+
+    playerIcon.style.display = 'flex';
+    playerIcon.style.flexDirection = 'column';
+    playerIcon.style.alignItems = 'center';
+
+    var nameLabel = document.createElement('div');
+
+    nameLabel.textContent = playerName;
+    nameLabel.style.background = '#263b32';
+    nameLabel.style.color = '#e5b85c';
+    nameLabel.style.padding = '4px 10px';
+    nameLabel.style.borderRadius = '8px';
+    nameLabel.style.fontWeight = 'bold';
+    nameLabel.style.whiteSpace = 'nowrap';
+    nameLabel.style.marginBottom = '3px';
+
+    var image = document.createElement('img');
+
+    image.src = characterImage;
+    image.style.width = '80px';
+    image.style.height = '100px';
+    image.style.objectFit = 'contain';
+
+    playerIcon.appendChild(nameLabel);
+    playerIcon.appendChild(image);
+
+    player.setIcon(L.divIcon({
+        html: playerIcon,
+        className: 'player-icon',
+        iconSize: [140, 145],
+        iconAnchor: [70, 140]
+    }));
 
     document.querySelector('header').style.display = 'block';
     document.getElementById('map').style.display = 'block';
@@ -746,6 +772,7 @@ player.setIcon(L.divIcon({
 
     map.invalidateSize();
 }
+
 function showHowToPlay() {
     document.getElementById('howToPlay').style.display = 'block';
 }
