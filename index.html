@@ -566,20 +566,6 @@ function confirmPlayerName() {
 
 var questStarted = false;
 var questCompleted = false;
-var questScore = 0;
-
-var fort9Lat = 7.21923658;
-var fort9Lng = 100.55681261;
-var questDistance = 50;
-
-function checkFort9Distance() {
-
-    var playerPosition = player.getLatLng();
-
-    var fort9Position = L.latLng(
-        fort9Lat,
-        fort9Lng
-    );
 
     var distance = map.distance(
         playerPosition,
