@@ -451,12 +451,36 @@ if (number === 1) {
 
         <p><b>แหล่งอ้างอิง:</b> รอเพิ่มเติม</p>
     `;
+
+} else if (number === 3) {
+    fortInfo = `
+        <hr>
+
+        <h4>ข้อมูลป้อมหมายเลข 3</h4>
+
+        <img src="fort3.jpg"
+             alt="ภาพป้อมหมายเลข 3"
+             style="width:100%; max-height:160px;
+             object-fit:cover; border-radius:8px;"
+             onerror="this.style.display='none';">
+
+        <p><b>สถานะ:</b> อยู่ระหว่างการศึกษาข้อมูล</p>
+
+        <p><b>ความสำคัญทางประวัติศาสตร์:</b></p>
+        <p>อยู่ระหว่างการตรวจสอบข้อมูลทางประวัติศาสตร์</p>
+
+        <p><b>การสำรวจ:</b></p>
+        <p>รอการลงพื้นที่ตรวจสอบตำแหน่งและสภาพป้อม</p>
+
+        <p><b>แหล่งอ้างอิง:</b> รอเพิ่มเติม</p>
+    `;
 } else {
     fortInfo = `
         <hr>
         <p>ป้อมแห่งนี้อยู่ระหว่างการรวบรวมข้อมูล</p>
     `;
 }
+
     marker.bindPopup(`
         <div style="width:250px;font-family:Arial,sans-serif;">
             <h3 style="color:#8B0000;text-align:center;">
