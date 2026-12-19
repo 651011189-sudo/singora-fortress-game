@@ -302,7 +302,7 @@ header,
 
 <div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
 <script>
     // สร้างแผนที่
     var map = L.map('map').setView([7.2192, 100.5568], 14);
@@ -424,6 +424,24 @@ var oldCityWallUTM = {
     x: 672775,
     y: 799066
 };
+    // กำหนดระบบพิกัด WGS84 / UTM Zone 47N
+var utmProjection = '+proj=utm +zone=47 +datum=WGS84 +units=m +no_defs';
+var geographicProjection = '+proj=longlat +datum=WGS84 +no_defs';
+
+// ฟังก์ชันแปลงพิกัด UTM เป็น Latitude และ Longitude
+function convertUTMtoLatLng(x, y) {
+
+    var result = proj4(
+        utmProjection,
+        geographicProjection,
+        [x, y]
+    );
+
+    return {
+        lat: result[1],
+        lng: result[0]
+    };
+}
 function createFortMarker(number, lat, lng) {
 
     var marker = L.marker([lat, lng], {
@@ -678,15 +696,23 @@ if (number === 1) {
 }
 
 
-// หมุดป้อมหมายเลข 1-8 (ตำแหน่งทดลอง)
-createFortMarker(1, 7.2200, 100.5560);
-createFortMarker(2, 7.2205, 100.5570);
-createFortMarker(3, 7.2198, 100.5580);
-createFortMarker(4, 7.220373, 100.567475);
-createFortMarker(5, 7.219709, 100.568110);
-createFortMarker(6, 7.218882, 100.568847);
-createFortMarker(7, 7.2195, 100.5550);
-createFortMarker(8, 7.222299, 100.574023);
+// สร้างหมุดป้อมจากพิกัด UTM ภาคสนาม
+Object.keys(fortUTM).forEach(function(number) {
+
+    var utm = fortUTM[number];
+
+    var position = convertUTMtoLatLng(
+        utm.x,
+        utm.y
+    );
+
+    createFortMarker(
+        Number(number),
+        position.lat,
+        position.lng
+    );
+
+});
    
 
    // ปุ่มเริ่มเกม
