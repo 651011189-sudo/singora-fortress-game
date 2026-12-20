@@ -1163,7 +1163,7 @@ document.getElementById('readHistory')
 function selectCharacter(gender) {
 
     document.getElementById('characterMenu').style.display = 'none';
-
+    document.querySelector('.map-legend').style.display = 'block';
     // เลือกรูปตัวละคร
     var characterImage = gender === 'male'
         ? 'explorer-male.png'
