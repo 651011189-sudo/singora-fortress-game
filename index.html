@@ -105,6 +105,49 @@ header,
 .info {
     display: none;
 }
+        
+/* กล่องคำอธิบายสัญลักษณ์ */
+.map-legend {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    font-size: 13px;
+    color: #263b2d;
+    line-height: 1.8;
+}
+
+.map-legend h4 {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-fort {
+    width: 12px;
+    height: 12px;
+    background: red;
+    border-radius: 50%;
+}
+
+.legend-line {
+    width: 25px;
+    border-top: 3px dashed #FFD700;
+}
+
+.legend-player {
+    font-size: 18px;
+}
+
     </style>
 </head>
 
@@ -301,6 +344,24 @@ header,
 </header>
 
 <div id="map"></div>
+    <div class="map-legend">
+    <h4>คำอธิบายสัญลักษณ์</h4>
+
+    <div class="legend-item">
+        <span class="legend-fort"></span>
+        <span>ตำแหน่งป้อมปราการ</span>
+    </div>
+
+    <div class="legend-item">
+        <span class="legend-line"></span>
+        <span>แนวเชื่อมตำแหน่งป้อม</span>
+    </div>
+
+    <div class="legend-item">
+        <span class="legend-player">🧍</span>
+        <span>นักสำรวจ</span>
+    </div>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
 <script>
