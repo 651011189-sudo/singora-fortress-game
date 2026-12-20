@@ -746,7 +746,43 @@ Object.keys(fortUTM).forEach(function(number) {
     );
 
 });
-   
+   // สร้างเส้นเชื่อมตำแหน่งป้อม
+var fortLinePoints = Object.keys(fortUTM)
+    .map(function(number) {
+        var utm = fortUTM[number];
+
+        var position = convertUTMtoLatLng(
+            utm.x,
+            utm.y
+        );
+
+        return {
+            number: Number(number),
+            lat: position.lat,
+            lng: position.lng
+        };
+    })
+    .sort(function(a, b) {
+        return a.number - b.number;
+    })
+    .map(function(fort) {
+        return [fort.lat, fort.lng];
+    });
+
+// แสดงเส้นบนแผนที่
+var fortLine = L.polyline(fortLinePoints, {
+    color: '#FFD700',
+    weight: 3,
+    opacity: 0.8,
+    dashArray: '8, 8'
+}).addTo(map);
+
+// ข้อความเมื่อคลิกเส้น
+fortLine.bindPopup(
+    'แนวเชื่อมตำแหน่งป้อมเมืองสงขลาเก่า<br>' +
+    'แสดงการกระจายตัวของป้อมปราการ<br>' +
+    '<b>หมายเหตุ:</b> ไม่ใช่เส้นทางเดินสำรวจจริง'
+);
 
    // ปุ่มเริ่มเกม
 var playerName = '';
