@@ -350,10 +350,28 @@ map.panTo([playerLat, playerLng]);
        
     }
 });
-
+// ฐานข้อมูลพิกัด UTM จากการสำรวจภาคสนาม
+var fortUTM = {
+    1:  { x: 672663, y: 799014 },
+    2:  { x: 672753, y: 798853 },
+    3:  { x: 672848, y: 798701 },
+    4:  { x: 673063, y: 798403 },
+    5:  { x: 673140, y: 798328 },
+    6:  { x: 673215, y: 798239 },
+    7:  { x: 673218, y: 798695 },
+    8:  { x: 673781, y: 798611 },
+    9:  { x: 671889, y: 798276 },
+    10: { x: 673301, y: 798061 },
+    11: { x: 673316, y: 797675 },
+    12: { x: 672926, y: 798571 },
+    15: { x: 673006, y: 798458 }
+};
+// แปลงพิกัด UTM ของป้อม 9
+var fort9MapPosition = convertUTMtoLatLng(
+    fortUTM[9].x,
+    fortUTM[9].y
+);
     // ป้อมหมายเลข 9 (พิกัดอ้างอิง)
-  var fort9MapPosition = convertUTMtoLatLng(fortUTM[9].x, fortUTM[9].y);
-
 var fort9 = L.marker([fort9MapPosition.lat, fort9MapPosition.lng], {
     icon: L.divIcon({
         className: 'fort-number-icon',
@@ -404,22 +422,7 @@ var fort9 = L.marker([fort9MapPosition.lat, fort9MapPosition.lng], {
         </a>
     </div>
 `);
-    // ฐานข้อมูลพิกัด UTM จากการสำรวจภาคสนาม
-var fortUTM = {
-    1:  { x: 672663, y: 799014 },
-    2:  { x: 672753, y: 798853 },
-    3:  { x: 672848, y: 798701 },
-    4:  { x: 673063, y: 798403 },
-    5:  { x: 673140, y: 798328 },
-    6:  { x: 673215, y: 798239 },
-    7:  { x: 673218, y: 798695 },
-    8:  { x: 673781, y: 798611 },
-    9:  { x: 671889, y: 798276 },
-    10: { x: 673301, y: 798061 },
-    11: { x: 673316, y: 797675 },
-    12: { x: 672926, y: 798571 },
-    15: { x: 673006, y: 798458 }
-};
+   
 
 // พิกัดกำแพงเมืองสงขลาเก่า
 var oldCityWallUTM = {
