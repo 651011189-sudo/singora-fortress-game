@@ -363,6 +363,15 @@ header,
         <span class="legend-player">🧍</span>
         <span>นักสำรวจ</span>
     </div>
+        
+<button id="toggleFortLine"
+        onclick="toggleFortLine()"
+        style="width:100%; margin-top:10px; padding:7px;
+        background:#263b2d; color:white; border:none;
+        border-radius:5px; cursor:pointer;">
+    ซ่อนเส้นเชื่อมป้อม
+</button>
+
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
@@ -839,7 +848,23 @@ var fortLine = L.polyline(fortLinePoints, {
     opacity: 0.8,
     dashArray: '8, 8'
 }).addTo(map);
+// ระบบเปิด-ปิดเส้นเชื่อมตำแหน่งป้อม
+function toggleFortLine() {
 
+    var button = document.getElementById('toggleFortLine');
+
+    if (map.hasLayer(fortLine)) {
+
+        map.removeLayer(fortLine);
+        button.innerText = 'แสดงเส้นเชื่อมป้อม';
+
+    } else {
+
+        fortLine.addTo(map);
+        button.innerText = 'ซ่อนเส้นเชื่อมป้อม';
+
+    }
+}
 // ข้อความเมื่อคลิกเส้น
 fortLine.bindPopup(
     'แนวเชื่อมตำแหน่งป้อมเมืองสงขลาเก่า<br>' +
