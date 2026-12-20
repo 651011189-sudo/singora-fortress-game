@@ -366,64 +366,6 @@ var fortUTM = {
     12: { x: 672926, y: 798571 },
     15: { x: 673006, y: 798458 }
 };
-// แปลงพิกัด UTM ของป้อม 9
-var fort9MapPosition = convertUTMtoLatLng(
-    fortUTM[9].x,
-    fortUTM[9].y
-);
-    // ป้อมหมายเลข 9 (พิกัดอ้างอิง)
-var fort9 = L.marker([fort9MapPosition.lat, fort9MapPosition.lng], {
-    icon: L.divIcon({
-        className: 'fort-number-icon',
-        html: '<div style="background:red;color:white;border:2px solid white;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;box-shadow:0 0 5px black;">9</div>',
-        iconSize: [34, 34],
-        iconAnchor: [17, 17]
-    })
-})
-        .addTo(map);
-  fort9.bindPopup(`
-    <div style="width:260px;font-family:Arial,sans-serif;">
-        <h3 style="color:#8B0000;text-align:center;">
-            ป้อมหมายเลข 9
-           
-        </h3>
-        <img src="fort9.jpg"
-     style="width:100%;height:auto;border-radius:8px;"
-     alt="ภาพป้อมเมืองสงขลาเก่า">
-        <hr>
-
-        <p><b>สถานที่:</b> เมืองสงขลาเก่า ฝั่งหัวเขาแดง</p>
-
-        <p><b>ความสำคัญทางประวัติศาสตร์</b></p>
-
-        <p style="text-align:justify;">
-            เมืองสงขลาเก่าฝั่งหัวเขาแดงเป็นเมืองท่าสำคัญ
-            ในอดีต มีการสร้างป้อมปราการเพื่อป้องกันเมือง
-            และรักษาความมั่นคงของเมืองท่า
-        </p>
-
-        <p><b>พิกัดอ้างอิง</b></p>
-        <p>7.21923658, 100.55681261</p>
-
-        <p style="color:#B22222;">
-            หมายเหตุ: พิกัดนี้เป็นตำแหน่งอ้างอิง
-            ต้องตรวจสอบตำแหน่งป้อมจริงเพิ่มเติม
-        </p>
-
-        <hr>
-
-        <p><b>แหล่งข้อมูล:</b></p>
-        <p>สำนักทรัพยากรการเรียนรู้คุณหญิงหลงฯ
-        มหาวิทยาลัยสงขลานครินทร์</p>
-
-        <a href="https://www.clib.psu.ac.th/southerninfo/content/1/949ce8ac"
-           target="_blank">
-           อ่านประวัติเมืองสงขลาเก่าเพิ่มเติม
-        </a>
-    </div>
-`);
-   
-
 // พิกัดกำแพงเมืองสงขลาเก่า
 var oldCityWallUTM = {
     x: 672775,
@@ -447,6 +389,71 @@ function convertUTMtoLatLng(x, y) {
         lng: result[0]
     };
 }
+
+// แปลงพิกัด UTM ของป้อม 9
+var fort9MapPosition = convertUTMtoLatLng(
+    fortUTM[9].x,
+    fortUTM[9].y
+);
+
+// ป้อมหมายเลข 9
+var fort9 = L.marker([
+    fort9MapPosition.lat,
+    fort9MapPosition.lng
+], {
+    icon: L.divIcon({
+        className: 'fort-number-icon',
+        html: '<div style="background:red;color:white;border:2px solid white;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;box-shadow:0 0 5px black;">9</div>',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
+    })
+}).addTo(map);
+
+fort9.bindPopup(`
+    <div style="width:260px;font-family:Arial,sans-serif;">
+        <h3 style="color:#8B0000;text-align:center;">
+            ป้อมหมายเลข 9
+        </h3>
+
+        <img src="fort9.jpg"
+             style="width:100%;height:auto;border-radius:8px;"
+             alt="ภาพป้อมเมืองสงขลาเก่า">
+
+        <hr>
+
+        <p><b>สถานที่:</b> เมืองสงขลาเก่า ฝั่งหัวเขาแดง</p>
+
+        <p><b>ความสำคัญทางประวัติศาสตร์</b></p>
+
+        <p style="text-align:justify;">
+            เมืองสงขลาเก่าฝั่งหัวเขาแดงเป็นเมืองท่าสำคัญ
+            ในอดีต มีการสร้างป้อมปราการเพื่อป้องกันเมือง
+            และรักษาความมั่นคงของเมืองท่า
+        </p>
+
+        <p><b>พิกัดอ้างอิง</b></p>
+        <p>7.21923658, 100.55681261</p>
+
+        <p style="color:#B22222;">
+            หมายเหตุ: พิกัดนี้เป็นตำแหน่งอ้างอิง
+            ต้องตรวจสอบตำแหน่งป้อมจริงเพิ่มเติม
+        </p>
+
+        <hr>
+
+        <p><b>แหล่งข้อมูล:</b></p>
+        <p>
+            สำนักทรัพยากรการเรียนรู้คุณหญิงหลงฯ
+            มหาวิทยาลัยสงขลานครินทร์
+        </p>
+
+        <a href="https://www.clib.psu.ac.th/southerninfo/content/1/949ce8ac"
+           target="_blank">
+           อ่านประวัติเมืองสงขลาเก่าเพิ่มเติม
+        </a>
+    </div>
+`);
+
 function createFortMarker(number, lat, lng) {
 
     var marker = L.marker([lat, lng], {
