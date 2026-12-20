@@ -750,15 +750,15 @@ Object.keys(fortUTM).forEach(function(number) {
 
    // ปุ่มเริ่มเกม
 var playerName = '';
-
 function startGame() {
+
+    alert('ปุ่มเริ่มเกมทำงานแล้ว');
 
     document.getElementById('startMenu').style.display = 'none';
 
     document.getElementById('nameMenu').style.display = 'block';
 
 }
-
 function confirmPlayerName() {
 
     var nameInput = document.getElementById('playerName').value.trim();
